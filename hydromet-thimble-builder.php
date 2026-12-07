@@ -20,7 +20,6 @@ define('HTB_URL', plugin_dir_url(__FILE__));
 
 require_once HTB_DIR . 'includes/class-htb-core.php';
 require_once HTB_DIR . 'includes/class-htb-drawing.php';
-require_once HTB_DIR . 'includes/class-htb-quotes.php';
 require_once HTB_DIR . 'includes/class-htb-rest.php';
 
 /**
@@ -41,11 +40,9 @@ function htb_init()
 		HTB_DIR . 'blocks/thimble-builder',
 		array('render_callback' => 'htb_render_block')
 	);
-	HTB_Quotes::register_post_type();
 }
 
 add_action('rest_api_init', array('HTB_Rest', 'register_routes'));
-HTB_Quotes::hooks();
 
 function htb_render_block($attributes, $content = '', $block = null)
 {

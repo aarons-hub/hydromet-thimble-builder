@@ -233,7 +233,7 @@ final class HTB_Rest {
 				$post ? 'Deliver to postcode: ' . $post : '',
 			)
 		);
-		$compose = function ( $ref, $admin_link, $has_image ) use ( $code, $spec, $qty, $from, $notes, $checks, $url ) {
+		$compose = function ( $ref, $has_image ) use ( $code, $spec, $qty, $from, $notes, $checks, $url ) {
 			$l   = array( "Thimble quote request {$ref} — {$code}", '' );
 			$l   = array_merge( $l, $spec, array( "Quantity: {$qty}", '' ), $from );
 			$l[] = '';
@@ -252,27 +252,12 @@ final class HTB_Rest {
 			if ( $url ) {
 				$l[] = 'Open this design: ' . $url;
 			}
-			if ( $admin_link ) {
-				$l[] = 'Saved in WordPress: ' . $admin_link;
-			}
 			$l[] = 'Attached: Hydromet ' . $code . '.dxf' . ( $has_image ? ', model picture' : '' );
 			return implode( "\n", $l );
 		};
 
-		// ---- backup record first, so it exists even if mail fails
-		$saved_id = HTB_Quotes::save(
-			"Thimble quote — {$name}" . ( $company ? ", {$company}" : '' ),
-			$compose( '(pending)', '', (bool) $image ),
-			array(
-				'_htb_code'        => $code,
-				'_htb_config'      => wp_json_encode( $cfg ),
-				'_htb_email'       => $email,
-				'_htb_qty'         => $qty,
-				'_htb_builder_url' => $url,
-			)
-		);
-		$ref  = $saved_id ? 'HTQ-' . str_pad( (string) $saved_id, 5, '0', STR_PAD_LEFT ) : 'HTQ-' . strtoupper( wp_generate_password( 6, false ) );
-		$body = $compose( $ref, $saved_id ? admin_url( 'post.php?post=' . $saved_id . '&action=edit' ) : '', (bool) $image );
+		$ref  = 'HTQ-' . strtoupper( wp_generate_password( 6, false ) );
+		$body = $compose( $ref, (bool) $image );
 
 		// ---- attachments
 		$dxf_name = "Hydromet {$code}.dxf";
@@ -325,7 +310,7 @@ final class HTB_Rest {
 				)
 			)
 		);
-		$cust_ok = wp_mail(
+		wp_mail(
 			$email,
 			"Your Hydromet thimble quote request {$ref}",
 			$cust_body,
@@ -340,25 +325,9 @@ final class HTB_Rest {
 			}
 		}
 
-		HTB_Quotes::update(
-			$saved_id,
-			array(
-				'post_title'   => "{$ref} · {$code} · {$name}" . ( $company ? ", {$company}" : '' ),
-				'post_content' => $body,
-			),
-			array(
-				'_htb_ref'           => $ref,
-				'_htb_sales_mail'    => $sales_ok ? 'sent' : 'failed',
-				'_htb_customer_mail' => $cust_ok ? 'sent' : 'failed',
-				'_htb_mail_error'    => $mail_error,
-			)
-		);
-
 		if ( ! $sales_ok ) {
 			error_log( "Hydromet thimble builder: sales email for {$ref} failed: {$mail_error}" ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
-			if ( ! $saved_id ) {
-				return self::fail( 'we could not send your request just now', 500 );
-			}
+			return self::fail( 'we could not send your request just now', 500 );
 		}
 
 		return rest_ensure_response(
