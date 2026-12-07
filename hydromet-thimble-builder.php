@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Hydromet Thimble Builder
  * Description:       Flanged thimble builder with 3D model, DXF drawing and quote requests. Add it with the "Thimble builder" block or the [hydromet_thimble_builder] shortcode.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Hydromet
