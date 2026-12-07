@@ -1,0 +1,484 @@
+/* VOICE: plain, exact, workshop-floor confident    IDEA: a fabrication drawing that you can turn in your hand    PICTURE: the live stainless thimble, large, on a drawing-grid stage    COLOUR and TYPE: white sheet, ink, one water-blue; Inter    LAYOUT: model left and large, controls in one calm column right, quote band below */
+.htb {
+  color-scheme: light;
+  --bg: light-dark(#ffffff, #0f1418);
+  --ink: light-dark(#14181c, #e7ecf0);
+  --mute: light-dark(#5b6670, #9aa7b2);
+  --line: light-dark(#d9dfe4, #2a333b);
+  --panel: light-dark(#f3f6f8, #161d23);
+  --acc: light-dark(#07407b, #5aa9ec);
+  --accInk: light-dark(#fff, #06121c);
+  --warn: light-dark(#a43c00, #ffb37a);
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) max(4vw, 16px);
+}
+.htb * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.htb h1,
+.htb h2 {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+.htb h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+}
+.htb h2 {
+  font-size: 32px;
+}
+.htb-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: inherit;
+}
+/* title in brand blue, with the lede beside it (stacks below on narrow screens) */
+.htb-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(24px, 4vw, 64px);
+}
+.htb-head h1 {
+  color: var(--acc);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.htb-lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.htb-proto {
+  margin: 0;
+  font-size: 13px;
+  color: var(--warn);
+  max-width: 34ch;
+  border-left: 2px solid currentColor;
+  padding-left: 10px;
+}
+.htb-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.htb-view {
+  position: relative;
+  height: clamp(340px, 52vw, 560px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/28px 28px,
+    var(--panel);
+  background-blend-mode: normal;
+}
+.htb-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.htb-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 14px;
+}
+.htb-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.htb-reset {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+.htb-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 12px 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.htb-facts div {
+  background: var(--bg);
+  padding: 10px 12px;
+}
+.htb-facts dt {
+  font-size: 13px;
+  color: var(--mute);
+}
+.htb-facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.htb-controls {
+  display: grid;
+  gap: 18px;
+}
+.htb-field {
+  display: grid;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.htb label,
+.htb legend {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0;
+}
+.htb input,
+.htb select,
+.htb textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+}
+.htb input[type="range"] {
+  padding: 0;
+  border: 0;
+  accent-color: var(--acc);
+  background: none;
+}
+.htb input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--acc);
+  margin: 0;
+}
+.htb :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.htb-len {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.htb-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.htb-seg button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 6px 4px;
+  line-height: 1.2;
+}
+.htb-seg button:first-child {
+  border-left: 0;
+}
+.htb-seg button[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--accInk);
+  font-weight: 600;
+}
+.htb-seg button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.htb-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 400 !important;
+  margin-top: 4px;
+}
+.htb-fixed {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+.htb-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+  min-height: 1em;
+}
+.htb-note.warn {
+  color: var(--warn);
+}
+.htb-otset {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.htb-ot {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 8px 0;
+  display: grid;
+  gap: 10px;
+  background: var(--panel);
+}
+.htb-othead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.htb-othead strong {
+  font-size: 15px;
+}
+.htb-othead button {
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  color: var(--warn);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 6px;
+}
+.htb-otgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.htb-otgrid label {
+  display: grid;
+  gap: 4px;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+}
+.htb-otgrid .wide {
+  grid-column: 1/-1;
+}
+.htb-code {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+.htb-row {
+  display: flex;
+  gap: 8px;
+}
+.htb-code input {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.htb-actions {
+  display: grid;
+  gap: 10px;
+}
+.htb-btn,
+.htb-ghost {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+.htb-btn {
+  background: var(--acc);
+  color: var(--accInk);
+  border: 1px solid var(--acc);
+}
+.htb-btn2,
+.htb-ghost {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.htb-btn:hover {
+  filter: brightness(1.08);
+}
+.htb-btn2:hover,
+.htb-ghost:hover {
+  border-color: var(--acc);
+}
+.htb-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.htb-quote {
+  margin-top: 40px;
+  border-top: 2px solid var(--ink);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 28px;
+}
+.htb-qintro p {
+  color: var(--mute);
+  margin: 10px 0 0;
+}
+.htb-sum {
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+.htb-qgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.htb-wide {
+  grid-column: 1/-1;
+}
+.htb-qfoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.htb-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.htb-preview {
+  grid-column: 1/-1;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.htb-preview h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.htb-preview pre {
+  white-space: pre-wrap;
+  font:
+    13px/1.5 Inter,
+    sans-serif;
+  margin: 8px 0 0;
+  overflow-x: auto;
+}
+.htb-preview img {
+  max-width: 240px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 860px) {
+  .htb-main,
+  .htb-quote {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .htb-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .htb-qgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .htb h2 {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .htb * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* "Attach my thimble spec sheet" button added under the Forminator file field (outside .htb, so no theme vars) */
+.htb-fm {
+  margin-top: 10px;
+}
+/* placed first in the Forminator field row, before the "Upload file" label */
+.forminator-field > .htb-fm:first-child {
+  margin: 0 24px 0 0;
+}
+.htb-fm-btn {
+  font:
+    600 15px/1.4 Inter,
+    system-ui,
+    sans-serif;
+  border: 0;
+  cursor: pointer;
+  background-color: var(--wp--preset--color--custom-primary);
+  color: var(--wp--preset--color--white);
+  font-size: var(--wp--preset--font-size--small) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  padding: calc(0.667em + 2px) calc(1.333em + 2px) !important;
+  text-decoration: none !important;
+}
+.htb-fm-btn:hover {
+  background: #0a4f96;
+}
+.htb-fm-btn:focus-visible {
+  outline: 2px solid #07407b;
+  outline-offset: 2px;
+}
+.htb-fm-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.htb-fm-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #5b6670;
+}
+.htb-fm-note:empty {
+  display: none;
+}
+.htb-fm-note.warn {
+  color: #a43c00;
+}

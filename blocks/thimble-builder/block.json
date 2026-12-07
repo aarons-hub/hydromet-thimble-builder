@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hydromet/thimble-builder",
+	"version": "1.0.0",
+	"title": "Thimble builder",
+	"category": "widgets",
+	"icon": "admin-tools",
+	"description": "Flanged thimble builder with 3D model, DXF drawing and quote form.",
+	"keywords": [ "thimble", "flange", "quote", "hydromet" ],
+	"textdomain": "hydromet-thimble-builder",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js"
+}
